@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search Results - SecureBlog</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <div class="logo">Secure<span class="logo-accent">Blog</span></div>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#articles">Articles</a>
+      <a href="index.html#lab">Training Lab</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero hero-small">
+  <div class="container">
+    <h1>Search Results</h1>
+
+    <form id="search-form" class="search-bar" action="search.html" method="GET">
+      <input
+        type="text"
+        id="search-input"
+        name="search"
+        placeholder="Search articles..."
+        autocomplete="off"
+      >
+      <button type="submit">Search</button>
+    </form>
+  </div>
+</section>
+
+<section class="container">
+  <div class="results-box">
+    <p class="results-label">Results for:</p>
+    <div id="search-results" class="results-output"></div>
+  </div>
+</section>
+
+<section class="container" id="lab" style="display:none;">
+  <div class="lab-panel">
+    <div class="lab-panel-header">
+      <span class="lab-icon">&#9888;</span>
+      <h2>Cybersecurity Training Lab</h2>
+    </div>
+
+    <div class="lab-grid">
+      <div>
+        <span class="lab-label">Lab Name</span>
+        <p class="lab-value">DOM XSS</p>
+      </div>
+
+      <div>
+        <span class="lab-label">Difficulty</span>
+        <p class="lab-value">Apprentice</p>
+      </div>
+
+      <div>
+        <span class="lab-label">Source</span>
+        <p class="lab-value"><code>location.search</code></p>
+      </div>
+
+      <div>
+        <span class="lab-label">Sink</span>
+        <p class="lab-value"><code>innerHTML</code></p>
+      </div>
+    </div>
+
+    <p class="lab-objective">
+      <strong>Objective:</strong>
+      Try submitting <code>&lt;img src=1 onerror=alert(1)&gt;</code>
+      in the search box above.
+    </p>
+
+    <div class="lab-status" id="lab-status">
+      <span class="lab-label">Status</span>
+      <p class="lab-value status-unsolved" id="lab-status-value">Not Solved</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>SecureBlog &mdash; Local DOM XSS Training Lab. For educational use only.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

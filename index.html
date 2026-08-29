@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureBlog</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <div class="logo">Secure<span class="logo-accent">Blog</span></div>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="#articles">Articles</a>
+      <a href="#lab">Training Lab</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Welcome to SecureBlog</h1>
+    <p class="subtitle">A blog about web security, browser internals, and safe coding practices.</p>
+
+    <form id="search-form" class="search-bar" action="search.html" method="GET">
+      <input
+        type="text"
+        id="search-input"
+        name="search"
+        placeholder="Search articles..."
+        autocomplete="off"
+      >
+      <button type="submit">Search</button>
+    </form>
+  </div>
+</section>
+
+<section class="container" id="articles">
+  <h2 class="section-title">Latest Articles</h2>
+
+  <div class="card-grid">
+    <article class="card">
+      <span class="tag">Fundamentals</span>
+      <h3>Introduction to Web Security</h3>
+      <p>An overview of the core concepts every developer should know before shipping a web application.</p>
+    </article>
+
+    <article class="card">
+      <span class="tag">Networking</span>
+      <h3>Understanding HTTP</h3>
+      <p>A walkthrough of the HTTP protocol, headers, methods, and status codes that power the web.</p>
+    </article>
+
+    <article class="card">
+      <span class="tag">Browser</span>
+      <h3>Client-Side Security</h3>
+      <p>Why the browser is a hostile execution environment and how to design defensively around it.</p>
+    </article>
+
+    <article class="card">
+      <span class="tag">JavaScript</span>
+      <h3>JavaScript Security</h3>
+      <p>Common pitfalls in JavaScript applications, from unsafe DOM APIs to insecure data handling.</p>
+    </article>
+  </div>
+</section>
+
+<section class="container" id="lab">
+  <div class="lab-panel">
+    <div class="lab-panel-header">
+      <h2>Cybersecurity Training Lab</h2>
+    </div>
+
+    <div class="lab-grid">
+      <div>
+        <span class="lab-label">Lab Name</span>
+        <p class="lab-value">XSS</p>
+      </div>
+
+      <div>
+        <span class="lab-label">Difficulty</span>
+        <p class="lab-value">PRACTITIONER</p>
+      </div>
+
+      <div>
+        <span class="lab-label">Source</span>
+        <p class="lab-value"><code>location.search</code></p>
+      </div>
+
+      <div>
+        <span class="lab-label">Sink</span>
+        <p class="lab-value"><code>innerHTML</code></p>
+      </div>
+    </div>
+
+    <p class="lab-objective">
+      <strong>Objective:</strong>
+      This lab contains a DOM-based cross-site scripting vulnerability in the search blog functionality.
+      It uses an <code>innerHTML</code> assignment, which changes the HTML contents of a
+      <div id="search-results"></div> element, using data from <code>location.search</code>.
+    </p>
+
+    <p class="lab-objective">
+      To solve this lab, perform a cross-site scripting attack that calls the <code>alert</code> function.
+    </p>
+
+    <div id="search-results"></div>
+
+    <div id="lab-status">
+      <span>Lab Status:</span>
+      <span id="lab-status-value" class="status-unsolved">Unsolved</span>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const results = document.getElementById("search-results");
+  const input = document.getElementById("search-input");
+  const status = document.getElementById("lab-status-value");
+  const lab = document.getElementById("lab");
+
+  const search = new URLSearchParams(location.search).get("search");
+
+  if (search !== null) {
+    input.value = search;
+    results.innerHTML = search;
+  } else {
+    results.textContent = "(no search term provided)";
+  }
+
+  if (status && lab) {
+    const alertOriginal = window.alert;
+
+    window.alert = function (msg) {
+      if (String(msg) === "1") {
+        status.textContent = "Solved ✓";
+        status.classList.remove("status-unsolved");
+        status.classList.add("status-solved");
+        lab.style.display = "block";
+      }
+
+      alertOriginal(msg);
+    };
+  }
+});
+</script>
+
+</body>
+</html>

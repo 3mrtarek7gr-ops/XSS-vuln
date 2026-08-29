@@ -1,0 +1,450 @@
+/* Reset */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+
+/* Body */
+
+body {
+  background: #0d1117;
+  color: #e6edf3;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Container */
+
+.container {
+  max-width: 960px;
+  margin: auto;
+  padding: 0 24px;
+}
+
+
+/* Navbar */
+
+.navbar {
+  background: #161b22;
+  border-bottom: 1px solid #30363d;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.navbar-inner {
+  max-width: 960px;
+  margin: auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.logo-accent {
+  color: #d4af37;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-links a {
+  color: #8b949e;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #d4af37;
+}
+
+
+/* Hero */
+
+.hero {
+  padding: 64px 0 40px;
+  text-align: center;
+  border-bottom: 1px solid #30363d;
+
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(212, 175, 55, 0.10),
+    transparent 60%
+  );
+}
+
+.hero-small {
+  padding: 48px 0 32px;
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin: 0 0 8px;
+}
+
+.subtitle {
+  color: #8b949e;
+  margin: 0 0 32px;
+  font-size: 17px;
+}
+
+
+/* Search */
+
+.search-bar {
+  display: flex;
+  gap: 8px;
+  max-width: 480px;
+  margin: auto;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #30363d;
+  background: #161b22;
+  color: white;
+  font-size: 15px;
+  transition: 0.2s ease;
+}
+
+.search-bar input:focus {
+  outline: none;
+  border-color: #d4af37;
+}
+
+.search-bar input:hover {
+  animation: bounce 0.75s ease;
+  border-color: #d4af37;
+}
+
+.search-bar button {
+  padding: 12px 22px;
+  border-radius: 10px;
+  border: none;
+  background: #d4af37;
+  color: #0d1117;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.2s ease;
+}
+
+.search-bar button:hover {
+  animation: bounce 0.75s ease;
+  background: #ffd700;
+}
+
+
+/* Section */
+
+.section-title {
+  margin: 48px 0 20px;
+  font-size: 22px;
+}
+
+
+/* Cards */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 20px;
+  transition: 0.2s ease;
+}
+
+.card:hover {
+  border-color: #d4af37;
+  animation: bounce 0.75s ease;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #d4af37;
+  background: rgba(212, 175, 55, 0.12);
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  transition: 0.2s ease;
+}
+
+.tag:hover {
+  animation: bounce 0.75s ease;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.card p {
+  margin: 0;
+  color: #8b949e;
+  font-size: 14px;
+}
+
+
+/* Results */
+
+.results-box {
+  margin: 32px 0;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 24px;
+  transition: 0.2s ease;
+}
+
+.results-box:hover {
+  animation: bounce 0.75s ease;
+  border-color: #d4af37;
+}
+
+.results-label {
+  margin: 0 0 12px;
+  color: #8b949e;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.results-output {
+  font-family: monospace;
+  font-size: 16px;
+  word-break: break-word;
+  min-height: 24px;
+}
+
+
+/* Training Lab */
+
+.lab-panel {
+  margin: 40px 0 56px;
+  background: #161b22;
+  border: 1px solid #d4af37;
+  border-radius: 10px;
+  padding: 28px;
+  transition: border-color 0.2s ease;
+}
+
+.lab-panel:hover {
+  animation: bounce 0.75s ease;
+  border-color: #ffd700;
+}
+
+
+/* Animation */
+
+@keyframes bounce {
+  0% {
+    transform: translateY(0);
+  }
+
+  25% {
+    transform: translateY(-15px);
+  }
+
+  50% {
+    transform: translateY(0);
+  }
+
+  75% {
+    transform: translateY(-7px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+
+/* Lab Header */
+
+.lab-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.lab-icon {
+  font-size: 21px;
+  color: #ffd700;
+}
+
+.lab-panel-header h2 {
+  margin: 0;
+  font-size: 19px;
+  color: #d4af37;
+}
+
+
+/* Lab Info */
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.lab-label {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #8b949e;
+  margin-bottom: 4px;
+}
+
+.lab-value {
+  margin: 0;
+  font-weight: bold;
+}
+
+.lab-value code {
+  font-family: monospace;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #d4af37;
+}
+
+
+/* Objective */
+
+.lab-objective {
+  color: #8b949e;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.lab-objective code {
+  font-family: monospace;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #d4af37;
+}
+
+
+/* Lab Button */
+
+.lab-cta {
+  display: inline-block;
+  color: #d4af37;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.2s ease;
+}
+
+.lab-cta:hover {
+  color: #ffd700;
+  text-decoration: underline;
+  animation: bounce 0.75s ease;
+}
+
+
+/* Status */
+
+.lab-status {
+  border-top: 1px solid #30363d;
+  padding-top: 16px;
+  transition: 0.2s ease;
+}
+
+.lab-status:hover {
+  animation: bounce 0.75s ease;
+}
+
+.status-unsolved {
+  color: #f85149;
+}
+
+.status-solved {
+  color: #3fb950;
+}
+
+
+/* Lab Security */
+
+.lab-security {
+  display: inline-block;
+}
+
+.lab-security:hover {
+  animation: bounce 0.75s ease;
+  color: #ffd700;
+}
+
+
+/* Footer */
+
+footer {
+  margin-top: auto;
+  border-top: 1px solid #30363d;
+  padding: 24px 0;
+  color: #8b949e;
+  font-size: 14px;
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+  .navbar-inner {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .search-bar {
+    flex-direction: column;
+  }
+
+  .search-bar button {
+    width: 100%;
+  }
+
+}
